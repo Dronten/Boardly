@@ -15,7 +15,8 @@ import useBoard from "@/hooks/useBoard";
 
 const Board = () => {
     const { boardId } = useParams();
-
+    const navigate = useNavigate();
+    
     const {
         board,
         lists,
