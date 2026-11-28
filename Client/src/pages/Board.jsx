@@ -1,22 +1,18 @@
-import { useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { move } from "@dnd-kit/helpers";
 import { DragDropProvider } from "@dnd-kit/react";
-import { isSortable } from "@dnd-kit/react/sortable";
-import { moveCard } from "@/services/cardService";
 import DeleteBoardDialog from "@/components/DeleteBoardDialog";
 import MembersPanel from "@/components/MemberPanel";
 import AddListForm from "@/components/AddListForm";
 import BoardHeader from "@/components/BoardHeader";
 import List from "@/components/List";
-import { flattenGroupedCards, groupCardsByList } from "@/utils/cardGrouping";
 import useMembers from "@/hooks/useMembers";
 import useBoard from "@/hooks/useBoard";
+import useCardDrag from "@/hooks/useCardDrag";
 
 const Board = () => {
     const { boardId } = useParams();
     const navigate = useNavigate();
-    
+
     const {
         board,
         lists,
@@ -69,6 +65,13 @@ const Board = () => {
         setActionError,
     } = useBoard(boardId);
 
+    const { handleDragStart, handleDragOver, handleDragEnd } = useCardDrag({
+        cards,
+        setCards,
+        lists,
+        setActionError,
+    });
+
     const {
         isMemberPanelOpen,
         members,
@@ -84,109 +87,6 @@ const Board = () => {
         handleAddMember,
         handleRemoveMember,
     } = useMembers(boardId);
-
-    const cardsRef = useRef(cards);
-    const dragStartCardsRef = useRef(null);
-
-    useEffect(() => {
-        cardsRef.current = cards;
-    }, [cards]);
-
-    const handleDragOver = (event) => {
-        const { source } = event.operation;
-
-        if (!isSortable(source)) return;
-
-        // Get the latest card data.
-        const currentCards = cardsRef.current;
-
-        // Convert our flat cards into grouped lists.
-        const groupedCards = groupCardsByList(currentCards, lists);
-
-        // Let DnD Kit move the card between groups.
-        const movedCards = move(groupedCards, event);
-
-        // Convert the result back into our normal flat array.
-        const nextCards = flattenGroupedCards(movedCards);
-
-        // Update both the ref and React state.
-        cardsRef.current = nextCards;
-        setCards(nextCards);
-    };
-
-    const handleDragEnd = async (event) => {
-        const { source, target } = event.operation;
-
-        // State before the drag started (saved in onDragStart)
-        const startCards = dragStartCardsRef.current;
-        dragStartCardsRef.current = null;
-
-        const rollback = () => {
-            if (startCards) {
-                cardsRef.current = startCards;
-                setCards(startCards);
-            }
-        };
-
-        if (event.canceled || !target || !isSortable(source) || !startCards) {
-            rollback();
-            return;
-        }
-
-        const cardId = String(source.id);
-        const originalCard = startCards.find((c) => String(c._id) === cardId);
-        const movedCard = cardsRef.current.find(
-            (c) => String(c._id) === cardId,
-        );
-
-        if (!originalCard || !movedCard) {
-            rollback();
-            return;
-        }
-
-        const sourceListId = String(originalCard.listId);
-        const destinationListId = String(movedCard.listId);
-        const newOrder = movedCard.order;
-
-        // Nothing changed
-        if (
-            sourceListId === destinationListId &&
-            originalCard.order === newOrder
-        ) {
-            return;
-        }
-
-        try {
-            setActionError("");
-
-            const data = await moveCard(
-                sourceListId,
-                cardId,
-                destinationListId,
-                newOrder,
-            );
-
-            const updatedCards = cardsRef.current.map((card) =>
-                String(card._id) === cardId
-                    ? {
-                          ...card,
-                          ...data.card,
-                          listId: destinationListId,
-                          order: newOrder,
-                      }
-                    : card,
-            );
-
-            cardsRef.current = updatedCards;
-            setCards(updatedCards);
-        } catch (error) {
-            console.error("Card movement failed:", error);
-            setActionError(
-                error.response?.data?.message || "Failed to move card.",
-            );
-            rollback();
-        }
-    };
 
     if (loading) {
         return <p className="p-8">Loading Board...</p>;
@@ -273,14 +173,7 @@ const Board = () => {
             )}
 
             <DragDropProvider
-                onDragStart={() => {
-                    //Save the original positions before the dragging begins.
-                    dragStartCardsRef.current = cardsRef.current.map(
-                        (card) => ({
-                            ...card,
-                        }),
-                    );
-                }}
+                onDragStart={handleDragStart}
                 onDragOver={handleDragOver}
                 onDragEnd={handleDragEnd}
             >
