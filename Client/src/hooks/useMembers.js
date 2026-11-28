@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getMembers, addMember, removeMember } from "@/services/memberService";
 import { checkAuth } from "@/services/authService";
 
@@ -32,6 +32,11 @@ const useMembers = (boardId) => {
             setMemberLoading(false);
         }
     };
+
+    // Load members as soon as the board opens, so we know if the user is admin
+    useEffect(() => {
+        fetchMembers();
+    }, [boardId]);
 
     // Open or close the member panel
     const handleToggleMemberPanel = () => {

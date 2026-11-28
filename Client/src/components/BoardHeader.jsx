@@ -1,4 +1,5 @@
 const BoardHeader = ({
+    isAdmin,
     title,
     isEditing,
     editedTitle,
@@ -35,21 +36,25 @@ const BoardHeader = ({
         <div className="mb-6 flex items-center gap-3">
             <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
 
-            <button
-                type="button"
-                className="rounded-lg border px-3 py-2"
-                onClick={onEditClick}
-            >
-                Edit
-            </button>
+            {isAdmin && (
+                <>
+                    <button
+                        type="button"
+                        className="rounded-lg border px-3 py-2"
+                        onClick={onEditClick}
+                    >
+                        Edit
+                    </button>
 
-            <button
-                type="button"
-                onClick={onDeleteClick}
-                className="ml-auto rounded-lg bg-red-500 px-4 py-2 font-medium text-white transition hover:bg-red-700"
-            >
-                Delete Board
-            </button>
+                    <button
+                        type="button"
+                        onClick={onDeleteClick}
+                        className="ml-auto rounded-lg bg-red-500 px-4 py-2 font-medium text-white transition hover:bg-red-700"
+                    >
+                        Delete Board
+                    </button>
+                </>
+            )}
         </div>
     );
 };

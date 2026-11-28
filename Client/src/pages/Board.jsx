@@ -121,6 +121,7 @@ const Board = () => {
                 Back to Home
             </button>
             <BoardHeader
+                isAdmin={isCurrentUserAdmin}
                 title={board.title}
                 isEditing={isEditingBoardTitle}
                 editedTitle={editedBoardTitle}
@@ -159,12 +160,14 @@ const Board = () => {
                 />
             )}
 
-            <AddListForm
-                newListTitle={newListTitle}
-                onCreateList={handleCreateList}
-                onTitleChange={setNewListTitle}
-                submitting={listSubmitting}
-            />
+            {isCurrentUserAdmin && (
+                <AddListForm
+                    newListTitle={newListTitle}
+                    onCreateList={handleCreateList}
+                    onTitleChange={setNewListTitle}
+                    submitting={listSubmitting}
+                />
+            )}
 
             {actionError && (
                 <p role="alert" className="mt-3 text-sm text-red-600">
