@@ -15,14 +15,13 @@ import {
     deleteCard,
     moveCard,
 } from "@/services/cardService";
-import { addMember, getMembers, removeMember } from "@/services/memberService";
-import { checkAuth } from "@/services/authService";
 import DeleteBoardDialog from "@/components/DeleteBoardDialog";
 import MembersPanel from "@/components/MemberPanel";
 import AddListForm from "@/components/AddListForm";
 import BoardHeader from "@/components/BoardHeader";
 import List from "@/components/List";
 import { flattenGroupedCards, groupCardsByList } from "@/utils/cardGrouping";
+import useMembers from "@/hooks/useMembers";
 
 const Board = () => {
     const { boardId } = useParams();
@@ -55,24 +54,29 @@ const Board = () => {
     const [editingCardId, setEditingCardId] = useState(null);
     const [editingCardTitle, setEditingCardTitle] = useState("");
     const [editingCardDescription, setEditingCardDescription] = useState("");
-
     const [cardSubmitting, setCardSubmitting] = useState(false);
-
-    // Member panel state
-    const [isMemberPanelOpen, setIsMemberPanelOpen] = useState(false);
-    const [members, setMembers] = useState([]);
-    const [memberEmail, setMemberEmail] = useState("");
-    const [memberLoading, setMemberLoading] = useState(false);
-    const [memberSubmitting, setMemberSubmitting] = useState(false);
-    const [memberError, setMemberError] = useState("");
-    const [memberMessage, setMemberMessage] = useState("");
-    const [currentUserId, setCurrentUserId] = useState(null);
 
     // Shared message for list and card actions
     const [actionError, setActionError] = useState("");
 
     const cardsRef = useRef(cards);
     const dragStartCardsRef = useRef(null);
+
+    const {
+        isMemberPanelOpen,
+        members,
+        memberEmail,
+        memberLoading,
+        memberSubmitting,
+        memberError,
+        memberMessage,
+        isCurrentUserAdmin,
+        setMemberEmail,
+        handleToggleMemberPanel,
+        handleCloseMemberPanel,
+        handleAddMember,
+        handleRemoveMember,
+    } = useMembers(boardId);
 
     useEffect(() => {
         cardsRef.current = cards;
@@ -342,106 +346,6 @@ const Board = () => {
         setEditingCardTitle("");
         setEditingCardDescription("");
     };
-
-    // Fetch Board members
-    const fetchMembers = async () => {
-        setMemberLoading(true);
-        setMemberError("");
-
-        try {
-            const [memberData, userData] = await Promise.all([
-                getMembers(boardId),
-                checkAuth(),
-            ]);
-            setMembers(memberData.members);
-            setCurrentUserId(userData.userId);
-        } catch (error) {
-            setMemberError(
-                error.response?.data?.message || "Failed to fetch members.",
-            );
-        } finally {
-            setMemberLoading(false);
-        }
-    };
-
-    // Open or close the member panel
-    const handleToggleMemberPanel = () => {
-        if (isMemberPanelOpen) {
-            setIsMemberPanelOpen(false);
-            return;
-        }
-
-        setIsMemberPanelOpen(true);
-        setMemberMessage("");
-        fetchMembers();
-    };
-
-    // Add a member using their email
-    const handleAddMember = async (e) => {
-        e.preventDefault();
-
-        const email = memberEmail.trim();
-
-        if (!email || memberSubmitting) return;
-
-        setMemberSubmitting(true);
-        setMemberError("");
-        setMemberMessage("");
-
-        try {
-            const data = await addMember(boardId, email);
-
-            setMemberEmail("");
-            setMemberMessage(data.message || "Member added successfully.");
-
-            await fetchMembers();
-        } catch (error) {
-            setMemberError(
-                error.response?.data?.message || "Failed to add member.",
-            );
-        } finally {
-            setMemberSubmitting(false);
-        }
-    };
-
-    // Remove a member
-    const handleRemoveMember = async (userId) => {
-        if (memberSubmitting) return;
-
-        const confirmed = window.confirm(
-            "Are you sure you want to remove this Member?",
-        );
-
-        if (!confirmed) return;
-
-        setMemberSubmitting(true);
-        setMemberError("");
-        setMemberMessage("");
-
-        try {
-            const data = await removeMember(boardId, userId);
-
-            setMembers((prev) =>
-                prev.filter(
-                    (member) => String(member.userId) !== String(userId),
-                ),
-            );
-
-            setMemberMessage(data.message || "Member removed Successfully.");
-        } catch (error) {
-            setMemberError(
-                error.response?.data?.message || "Failed to remove member.",
-            );
-        } finally {
-            setMemberSubmitting(false);
-        }
-    };
-
-    const isCurrentUserAdmin = members.some(
-        (member) =>
-            String(member.userId) === String(currentUserId) &&
-            member.role === "admin",
-    );
 
     const handleDragOver = (event) => {
         const { source } = event.operation;
