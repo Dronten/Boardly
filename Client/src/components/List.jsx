@@ -1,6 +1,7 @@
 import Card from "@/components/Card";
 import AddCardForm from "@/components/AddCardForm";
-import { SortableCard, DroppableList } from "@/hooks/useDragAndDrop";
+import SortableCard from "@/components/SortableCard";
+import DroppableList from "@/components/DroppableList";
 
 const List = ({
     list,
