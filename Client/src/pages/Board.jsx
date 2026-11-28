@@ -16,25 +16,6 @@ import useBoard from "@/hooks/useBoard";
 const Board = () => {
     const { boardId } = useParams();
 
-    const cardsRef = useRef(cards);
-    const dragStartCardsRef = useRef(null);
-
-    const {
-        isMemberPanelOpen,
-        members,
-        memberEmail,
-        memberLoading,
-        memberSubmitting,
-        memberError,
-        memberMessage,
-        isCurrentUserAdmin,
-        setMemberEmail,
-        handleToggleMemberPanel,
-        handleCloseMemberPanel,
-        handleAddMember,
-        handleRemoveMember,
-    } = useMembers(boardId);
-
     const {
         board,
         lists,
@@ -86,6 +67,25 @@ const Board = () => {
         setCards,
         setActionError,
     } = useBoard(boardId);
+
+    const {
+        isMemberPanelOpen,
+        members,
+        memberEmail,
+        memberLoading,
+        memberSubmitting,
+        memberError,
+        memberMessage,
+        isCurrentUserAdmin,
+        setMemberEmail,
+        handleToggleMemberPanel,
+        handleCloseMemberPanel,
+        handleAddMember,
+        handleRemoveMember,
+    } = useMembers(boardId);
+
+    const cardsRef = useRef(cards);
+    const dragStartCardsRef = useRef(null);
 
     useEffect(() => {
         cardsRef.current = cards;
