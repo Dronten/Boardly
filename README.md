@@ -2,13 +2,8 @@ Boardly is a collaborative Kanban board. Users can create boards, invite members
 
 Live Demo : https://boardly-d2hv.onrender.com/home
 
-Known Issue:
+Future Features/Working on: 
 
-1. White screen after creating list and editing list // Fixed
-2. Cookie expires after website is closed. 
-
-
-Ideas:
-
-1. Design choices (ex girly, for guys etc).
-2. Dark mode ( URGENT )
+1. Real time
+2. Design
+3. Dark mode
