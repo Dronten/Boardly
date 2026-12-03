@@ -2,6 +2,7 @@ import Card from "@/components/Card";
 import AddCardForm from "@/components/AddCardForm";
 import SortableCard from "@/components/SortableCard";
 import DroppableList from "@/components/DroppableList";
+import { Button } from "@/components/ui/button";
 
 const List = ({
     list,
@@ -54,22 +55,24 @@ const List = ({
                         aria-label="Edit list title"
                         className="min-w-0 flex-1 rounded border border-gray-300 bg-white px-2 py-1 text-gray-900"
                     />
-                    <button
+                    <Button
+                        variant="outline"
                         type="submit"
                         disabled={submitting || !editedTitle.trim()}
-                        className="text-sm font-medium text-blue-600 disabled:opacity-50"
+                        className="text-sm font-medium text-blue-600 disabled:opacity-50 cursor-pointer"
                     >
                         Save
-                    </button>
+                    </Button>
 
-                    <button
+                    <Button
+                    variant="outline"
                         type="button"
                         disabled={submitting}
                         onClick={onCancelEdit}
-                        className="text-sm text-gray-500"
+                        className="text-sm text-gray-500 cursor-pointer"
                     >
                         Cancel
-                    </button>
+                    </Button>
                 </form>
             ) : (
                 <div className="flex items-center justify-between gap-2">
@@ -77,23 +80,23 @@ const List = ({
                         {list.title}
                     </h2>
                     <div className="flex gap-3">
-                        <button
+                        <Button variant="outline"
                             type="button"
                             disabled={submitting}
                             onClick={onEditClick}
-                            className="text-sm text-blue-600 hover:underline"
+                            className="text-sm text-blue-600 cursor-pointer"
                         >
                             Edit
-                        </button>
+                        </Button>
 
-                        <button
+                        <Button variant="outline"
                             type="button"
                             disabled={submitting}
                             onClick={onDelete}
-                            className="text-sm text-red-600 hover:underline"
+                            className="text-sm text-red-600 cursor-pointer"
                         >
                             Delete
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}
