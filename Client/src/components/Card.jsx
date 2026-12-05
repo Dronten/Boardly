@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+
 const Card = ({
     card,
     isEditing,
@@ -27,16 +29,25 @@ const Card = ({
                         placeholder="Description"
                         className="w-full rounded border p-2"
                     />
-                    <button
-                        type="button"
-                        disabled={submitting}
-                        onClick={onSave}
-                    >
-                        Save
-                    </button>{" "}
-                    <button type="button" onClick={onCancelEdit}>
-                        Cancel
-                    </button>
+                    <div className=" flex items-center justify-end gap-2">
+                        <Button
+                            variant="outline"
+                            type="button"
+                            disabled={submitting}
+                            onClick={onSave}
+                            className="cursor-pointer"
+                        >
+                            Save
+                        </Button>{" "}
+                        <Button
+                            variant="destructive"
+                            type="button"
+                            onClick={onCancelEdit}
+                            className="cursor-pointer"
+                        >
+                            Cancel
+                        </Button>
+                    </div>
                 </div>
             ) : (
                 <>
@@ -48,17 +59,24 @@ const Card = ({
                     )}
 
                     <div className="mt-3 flex gap-3">
-                        <button type="button" onClick={onEditClick}>
+                        <Button
+                            variant="outline"
+                            type="button"
+                            onClick={onEditClick}
+                            className="cursor-pointer"
+                        >
                             Edit
-                        </button>
+                        </Button>
 
-                        <button
+                        <Button
+                        variant="destructive"
                             type="button"
                             disabled={submitting}
                             onClick={onDelete}
+                            className="cursor-pointer"
                         >
                             Delete
-                        </button>
+                        </Button>
                     </div>
                 </>
             )}
