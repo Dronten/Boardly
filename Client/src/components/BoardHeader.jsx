@@ -1,3 +1,5 @@
+import { Button } from "@/components/ui/button";
+
 const BoardHeader = ({
     isAdmin,
     title,
@@ -20,13 +22,16 @@ const BoardHeader = ({
                 autoFocus
             />
 
-            <button type="submit" className="rounded-lg border px-3 py-2">
+            <button
+                type="submit"
+                className="rounded-lg border px-3 py-2 hover:bg-gray-100 cursor-pointer "
+            >
                 Save
             </button>
 
             <button
                 type="button"
-                className="rounded-lg border px-3 py-2"
+                className="rounded-lg border px-3 py-2 hover:bg-gray-100 cursor-pointer"
                 onClick={onCancelEdit}
             >
                 Cancel
@@ -40,7 +45,7 @@ const BoardHeader = ({
                 <>
                     <button
                         type="button"
-                        className="rounded-lg border px-3 py-2"
+                        className="rounded-lg border px-3 py-2 hover:bg-gray-100 cursor-pointer"
                         onClick={onEditClick}
                     >
                         Edit
@@ -49,7 +54,7 @@ const BoardHeader = ({
                     <button
                         type="button"
                         onClick={onDeleteClick}
-                        className="ml-auto rounded-lg bg-red-500 px-4 py-2 font-medium text-white transition hover:bg-red-700"
+                        className="ml-auto rounded-lg bg-red-500 px-4 py-2 font-medium text-white transition hover:bg-red-800 cursor-pointer"
                     >
                         Delete Board
                     </button>
