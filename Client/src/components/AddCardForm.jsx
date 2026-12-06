@@ -51,7 +51,7 @@ const AddCardForm = ({
             variant="outline"
             size="lg"
             type="button"
-            className="mt-3 w-full rounded-lg border px-3 py-2 text-center cursor-pointer"
+            className="mt-3 w-full rounded-lg border px-3 py-2 text-center cursor-pointer text-indigo-600"
             onClick={() => onAddCard()}
         >
             Add Card
