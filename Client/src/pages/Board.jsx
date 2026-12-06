@@ -137,7 +137,7 @@ const Board = () => {
                 <button
                     type="button"
                     onClick={handleToggleMemberPanel}
-                    className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 hover:bg-gray-100"
+                    className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-gray-900 hover:bg-gray-100 cursor-pointer"
                 >
                     {isMemberPanelOpen ? "Close Members" : "Members"}
                 </button>

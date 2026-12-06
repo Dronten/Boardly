@@ -16,7 +16,7 @@ function Home() {
         const fetchBoards = async () => {
             setLoading(true);
             setError("");
-            
+
             try {
                 const response = await api.get("/board");
                 if (response.data.success) {
@@ -79,24 +79,32 @@ function Home() {
 
     return (
         <div className="min-h-screen bg-gray-50 p-8">
-            <div className="mb-6 flex justify-end">
-                <Button onClick={handleLogout}>Logout</Button>
+            <div className="mb-6 flex items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-3xl font-bold text-gray-900">
+                        Welcome To Boardly
+                    </h1>
+
+                    <p className="mt-2 text-gray-600">
+                        New Way of Collaboration is here.
+                    </p>
+                </div>
+
+                <Button className="cursor-pointer" onClick={handleLogout}>
+                    Logout
+                </Button>
             </div>
-            <h1 className="text-3xl font-bold text-gray-900">
-                Welcome To Boardly
-            </h1>
 
-            <p className="mt-2 text-gray-600">
-                New Way of Collaboration is here.
-            </p>
-
-            <div className="mt-8">
+            <div className="mt-15">
                 <div className="flex items-center justify-between">
                     <h2 className="text-xl font-semibold text-gray-900">
                         Your Boards
                     </h2>
 
-                    <Button onClick={() => setShowCreateForm(!showCreateForm)}>
+                    <Button
+                        className="cursor-pointer"
+                        onClick={() => setShowCreateForm(!showCreateForm)}
+                    >
                         {showCreateForm ? "Cancel" : "Create Board"}
                     </Button>
                 </div>
@@ -113,7 +121,7 @@ function Home() {
                             className="w-full max-w-sm rounded-lg border border-gray-300 bg-white px-3 py-2 focus:outline-none focus:border-purple-800 focus:ring-2 focus:ring-purple-300"
                         />
                         <Button
-                            className="py-5 w-17 mx-1 flex justify-center items-center"
+                            className="py-5 w-17 mx-1 flex justify-center items-center cursor-pointer"
                             type="submit"
                         >
                             Create
@@ -138,14 +146,14 @@ function Home() {
                 )}
 
                 {!loading && !error && boards.length > 0 && (
-                    <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         {boards.map((board) => (
                             <div
                                 key={board._id}
                                 onClick={() => navigate(`/board/${board._id}`)}
                                 className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm cursor-pointer hover:shadow-md transition-shadow"
                             >
-                                <h3 className="font-semibold text-gray-900">
+                                <h3 className="font-bold text-gray-900">
                                     {board.title}
                                 </h3>
                             </div>

@@ -19,7 +19,7 @@ const AddListForm = ({
             <button
                 type="submit"
                 disabled={submitting || !newListTitle.trim()}
-                className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
                 {submitting ? "Creating..." : "Add List"}
             </button>

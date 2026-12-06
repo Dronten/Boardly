@@ -29,7 +29,7 @@ const DeleteBoardDialog = ({
                 </div>
                 <p className="mb-5 text-sm leading-6 text-gray-600">
                     Are you sure you want to delete{" "}
-                    <span className="font-semibold text-gray-900">
+                    <span className="font-extrabold text-gray-900">
                         {boardTitle}
                     </span>
                     ? All lists and cards inside this board will also be deleted
@@ -50,7 +50,7 @@ const DeleteBoardDialog = ({
                         type="button"
                         disabled={submitting}
                         onClick={onCancel}
-                        className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                        className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100 cursor-pointer disabled:opacity-50"
                     >
                         Cancel
                     </button>
@@ -60,7 +60,7 @@ const DeleteBoardDialog = ({
                         disabled={submitting}
                         onClick={onConfirm}
                         className="rounded-lg bg-red-600 px-4 py-2
-                             text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                             text-sm font-medium text-white transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                     >
                         {submitting ? "Deleting..." : "Delete Board"}
                     </button>

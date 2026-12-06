@@ -26,7 +26,7 @@ function Signup() {
 
             if (response.data.success) {
                 navigate("/home");
-            } else{
+            } else {
                 setError(response.data.message || "Signup failed");
             }
         } catch (error) {
@@ -109,7 +109,7 @@ function Signup() {
                         />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={loading}>
+                    <Button type="submit" className="w-full cursor-pointer" disabled={loading}>
                         {loading ? "Creating Account..." : "Sign Up"}
                     </Button>
                 </form>
@@ -122,7 +122,10 @@ function Signup() {
 
                 <p className="mt-6 text-center text-sm text-gray-600">
                     Already have an account?{" "}
-                    <Link to="/login" className="font font-semibold">
+                    <Link
+                        to="/login"
+                        className="font-semibold text-blue-600 hover:text-blue-800"
+                    >
                         Login
                     </Link>
                 </p>

@@ -39,7 +39,7 @@ const BoardHeader = ({
         </form>
     ) : (
         <div className="mb-6 flex items-center gap-3">
-            <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
+            <h1 className="text-3xl font-extrabold text-gray-900">{title}</h1>
 
             {isAdmin && (
                 <>

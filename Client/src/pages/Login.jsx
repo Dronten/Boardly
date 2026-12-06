@@ -82,7 +82,7 @@ function Login() {
                         />
                     </div>
 
-                    <Button type="submit" className="w-full" disabled={loading}>
+                    <Button type="submit" className="w-full cursor-pointer" disabled={loading}>
                         {loading ? "Logging in..." : "Login"}
                     </Button>
                 </form>
@@ -97,7 +97,7 @@ function Login() {
                     Don't have an account?{" "}
                     <Link
                         to="/signup"
-                        className="font-semibold text-blue-600 hover:text-blue-700"
+                        className="font-semibold text-blue-600 hover:text-blue-800"
                     >
                         Sign up
                     </Link>

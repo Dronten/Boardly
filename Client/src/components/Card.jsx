@@ -14,7 +14,7 @@ const Card = ({
     onDelete,
 }) => {
     return (
-        <div className="rounded-md border p-3">
+        <div className="rounded-md border p-4">
             {isEditing ? (
                 <div className="space-y-2">
                     <input
@@ -51,14 +51,14 @@ const Card = ({
                 </div>
             ) : (
                 <>
-                    <h3 className="font-medium">{card.title}</h3>
+                    <h3 className="font-extrabold">{card.title}</h3>
                     {card.description && (
-                        <p className="mt-1 text-sm text-gray-600">
+                        <p className="mt-2 mb-6 text-sm text-gray-600">
                             {card.description}
                         </p>
                     )}
 
-                    <div className="mt-3 flex gap-3">
+                    <div className="mt-5 flex gap-3 justify-end">
                         <Button
                             variant="outline"
                             type="button"

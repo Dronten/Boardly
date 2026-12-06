@@ -29,7 +29,7 @@ const MembersPanel = ({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded border px-3 py-1 "
+                        className="rounded-lg border px-3 py-1 cursor-pointer text-gray-700 hover:bg-gray-100"
                     >
                         Close
                     </button>
@@ -58,7 +58,7 @@ const MembersPanel = ({
                         <button
                             type="submit"
                             disabled={submitting || !memberEmail.trim()}
-                            className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+                            className="w-full rounded-lg bg-blue-600 px-4 py-2 text-white disabled:opacity-50 cursor-pointer hover:bg-blue-700"
                         >
                             {submitting ? "Please wait..." : "Add Member"}
                         </button>
@@ -121,7 +121,7 @@ const MembersPanel = ({
                                         onClick={() =>
                                             onRemoveMember(member.userId)
                                         }
-                                        className="shrink-0 text-sm text-red-600 hover:underline disabled:opacity-50"
+                                        className="shrink-0 text-sm text-red-600 hover:underline disabled:opacity-50 cursor-pointer"
                                     >
                                         Remove
                                     </button>

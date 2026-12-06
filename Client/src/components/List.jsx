@@ -38,7 +38,7 @@ const List = ({
     onOpenAddCard,
 }) => {
     return (
-        <div className="w-72 shrink-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="w-120  shrink-0 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
             {isEditing ? (
                 <form
                     onSubmit={(e) => {
